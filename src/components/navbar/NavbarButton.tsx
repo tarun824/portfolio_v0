@@ -4,7 +4,7 @@ interface NavbarButtonProps {
   text: string;
   setSelctedItem: (item: string) => void;
   selectedItem: string;
-  onClick: Function;
+  onClick: () => void;
 }
 
 function NavbarButton({

@@ -3,18 +3,11 @@ import Image from "next/image";
 import ButtonFullRounded from "../ButtonFullRounded";
 import DownloadResumeOnClick from "@/utils/DownloadResumeOnClick";
 import SocialMediaLinks from "../SocialMediaLinks";
+import { logAnalyticsEvent } from "@/lib/analytics";
 
-function MainContent() {
+function MainContent({ onViewResume }: { onViewResume: () => void }) {
   return (
-    //     <div className="">
-    //       <Image
-    //         src="/images/landing-page/landing-main.svg"
-    //         alt="Landing Page Background"
-    //         width={500}
-    //         height={500}
-
-    // ></Image>    </div>
-    <div className="relative mx-4 lg:mx-40">
+    <div className="relative mx-4 lg:mx-40" data-section-name="home">
       <Image
         src="/images/landing-page/landing-main.svg"
         alt="Landing Page Background"
@@ -59,10 +52,20 @@ function MainContent() {
           complex data landscapes and uncovering meaningful patterns that drive
           innovation */}
         </p>
-        <ButtonFullRounded
-          text="Download Resume"
-          onClick={DownloadResumeOnClick}
-        />
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <ButtonFullRounded
+            text="View Resume"
+            variant="primary"
+            onClick={() => {
+              logAnalyticsEvent("view_resume", { source: "hero" });
+              onViewResume();
+            }}
+          />
+          <ButtonFullRounded
+            text="Download Resume"
+            onClick={() => DownloadResumeOnClick("hero")}
+          />
+        </div>
         <SocialMediaLinks />
       </div>
     </div>

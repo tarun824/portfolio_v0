@@ -4,14 +4,17 @@ function HeadingWithSubtitle({
   heading,
   subTitle,
   sectionScroll,
+  sectionName,
 }: {
   heading: string;
   subTitle: string;
   sectionScroll: React.RefObject<HTMLDivElement>;
+  sectionName?: string;
 }) {
   return (
     <div
       ref={sectionScroll}
+      data-section-name={sectionName}
       className="flex flex-col justify-center items-center mt-44 mb-14 mx-20 bg-transparent"
     >
       <h2 className=" text-center text-4xl font-extrabold font-inter-sans text-[#FFFFFF]">

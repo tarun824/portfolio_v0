@@ -1,10 +1,11 @@
 "use client";
 import React, { useState } from "react";
 import NavbarButton from "./NavbarButton";
-import DownloadResumeOnClick from "@/utils/DownloadResumeOnClick";
+import { logAnalyticsEvent } from "@/lib/analytics";
 
 function Navbar({
   refs,
+  onViewResume,
 }: {
   refs: {
     homeSection: React.RefObject<HTMLDivElement>;
@@ -13,10 +14,13 @@ function Navbar({
     skillsSection: React.RefObject<HTMLDivElement>;
     projectSection: React.RefObject<HTMLDivElement>;
   };
+  onViewResume: () => void;
 }) {
-  // const navbar_items=[{"name"}]
   const [selctedItem, setSelctedItem] = useState("home");
   const scrollToSection = (section: keyof typeof refs) => {
+    logAnalyticsEvent("nav_section_click", {
+      section: section.replace("Section", ""),
+    });
     refs[section]?.current?.scrollIntoView({ behavior: "smooth" });
   };
   return (
@@ -60,9 +64,9 @@ function Navbar({
         text="Resume"
         setSelctedItem={setSelctedItem}
         selectedItem={selctedItem}
-        // TODO: make a function to open resume or download
         onClick={() => {
-          DownloadResumeOnClick();
+          logAnalyticsEvent("view_resume", { source: "navbar" });
+          onViewResume();
         }}
       />
 
