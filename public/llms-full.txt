@@ -1,0 +1,104 @@
+# Tarun R S — Full Profile
+
+> Software Engineer at Prodoc AI in Bengaluru, India. Nearly 2 years of experience building production AI agents, RAG and MCP systems for healthcare, with full-stack web and mobile depth.
+
+Portfolio: https://tarun-r-s-portfolio.vercel.app
+Resume PDF: https://tarun-r-s-portfolio.vercel.app/documents/Tarun_R_S_Resume.pdf
+LinkedIn: https://www.linkedin.com/in/tarun-rs/
+GitHub: https://github.com/tarun824
+Email: tarun.rs82004@gmail.com
+Location: Bengaluru, Karnataka, India
+
+## Summary
+
+Software Engineer with nearly 2 years of experience at Prodoc AI. I build production AI agents, RAG and MCP systems for healthcare, with full-stack and mobile depth. I own a production multi-agent AI platform for healthcare covering agent orchestration, tool calling, long-term memory and human-in-the-loop escalation over WhatsApp.
+
+## Experience
+
+### Software Engineer — Prodoc AI, Bangalore, Karnataka, India (Mar 2025 - Present)
+
+- Own a production multi-agent AI platform for healthcare: agent orchestration, RAG, tool calling, long-term memory and human-in-the-loop escalation over WhatsApp.
+- Built an MCP tool server (70+ tools) with vector search and re-ranking, powering multi-tenant Retrieval-Augmented Generation (RAG); agents use parallel tool execution to act on live business systems.
+- Built agent memory (working memory, long-term semantic and episodic memory, consolidation and retrieval, summarisation) with context engineering; reduced LLM cost and latency with prompt caching, context optimisation and model routing.
+- Built a no-code agent builder and an LLM evaluation suite (LLM-as-a-judge, regression testing) so non-engineers can launch tested agents; added LLM observability with Datadog and Grafana.
+- Built core features of a Flutter and native Kotlin Android app for tele-calling teams: call handling, push notifications (FCM) and reliable background services.
+- Delivered a WhatsApp Business messaging platform on a microservices architecture (REST APIs, webhooks, WebSockets, BullMQ queues, cron jobs); run DevOps on Azure VMs (NGINX, SSL, PM2, Redis) and remediated VAPT findings.
+- Built scheduled data pipelines (cron, Agenda.js) syncing 70,000+ records per batch and a configurable workflow engine for multi-level approvals on a healthcare claims platform.
+
+### AI/ML Intern — Havric AI, Bangalore, Karnataka, India (Nov 2024 - Feb 2025)
+
+- Developed a scalable chatbot using ReactJS, Flask, and Docker Compose, streamlining user registration and API key management.
+- Engineered a conversational AI solution with Razorpay integration and a database for dynamic query responses, enhancing user engagement.
+- Implemented NLP algorithms to improve the chatbot's understanding of user emotions, providing personalized responses and reducing response time.
+- Created a chatbot architecture that efficiently retrieves and delivers data-driven responses from the database.
+
+### Intern - Flutter Developer — CSTech Info solutions Pvt. Ltd., Bangalore, Karnataka, India (Mar 2024 - Oct 2024)
+
+- Built the mobile app Calley using Flutter and Dart for Android and iOS, with in-app purchases, push notifications and deep linking.
+- Wrote Swift code connected to Flutter via platform channels and background services; deployed on the Apple App Store and Google Play Store.
+
+### Developer Executive — AIE Technologies Pvt, Remote (Sep 2023 - Nov 2023)
+
+- Built an end-to-end application, translating Figma designs into high-fidelity UI/UX experiences.
+- Designed, deployed and managed fault-tolerant, highly available and scalable AWS solutions.
+- Developed a Flask and MongoDB backend integrated with the frontend.
+
+## Projects
+
+### School Information Multi-Agent System
+
+Stack: Python, LangChain, OpenAI (GPT-4o-mini), Agents. GitHub: https://github.com/tarun824/School-Agents
+
+- Architected multi-agent routing with a central Router Agent for intent classification and domain-specific routing.
+- Developed a specialized Student Agent for roll-number verification and profile lookups with narrow context windows.
+- Engineered custom Python tools (get_student_data, get_class_subjects) for structured data retrieval.
+- Designed a centralized kickoff_flow for end-to-end request-response lifecycle management.
+
+### Escrow System
+
+Stack: Node.js, TypeScript, MongoDB, Redis, BullMQ, Prometheus, Grafana
+
+- Secure and scalable backend with JWT authentication, Redis caching and MongoDB.
+- Wallet and escrow system handling funding, release and refund with asynchronous tasks via BullMQ and Redis.
+- RESTful APIs with Zod validation and Prometheus metrics via prom-client, with Grafana dashboards.
+
+### Intelligent Context-Aware Chatbot
+
+Stack: Python, Flask, React, Ollama, Llama 3.2
+
+- AI-powered chatbot using Ollama and Llama 3.2 with context-aware responses.
+- Customized Llama 3.2 models for specific applications.
+- Implemented local Retrieval-Augmented Generation (RAG).
+
+### Shopin App
+
+Stack: Flutter, Dart, Firestore. GitHub: https://github.com/tarun824/Shopin_buyer_app
+
+- Clean architecture with localization, secure storage, theme, favourites, cart and order history.
+- Group features: group messaging, shared group cart, group ordering with coupons and coins.
+
+### Other Projects
+
+- Cardiovascular Prediction — Decision Tree classifier improved from 63% to 72% accuracy through hyperparameter tuning (Python, Scikit-learn, Flask, React).
+- Pet Recommendation System — Regression model for pet suitability with R², MAE and MSE evaluation.
+- Automated Question Bank Generator — Chapter-based question generation with Ollama and Llama 3.2.
+- YouTube Comment Analyser — Comment scraping with Selenium and sentiment segmentation with TextBlob.
+- Bus Booking Website — Next.js, TypeScript, Tailwind CSS.
+- Course Selling Website — Admin and user portals with MongoDB, Node.js, Express, React.
+- Hotel Heaven — Hotel operations backend with OTP verification, room booking and check-out flows. GitHub: https://github.com/tarun824/hotel_heaven
+- Pet Shop Backend — REST API with Zod validation, PostgreSQL, Prisma, Redis, Docker.
+- CabTo — Flutter ride-routing app with Google Maps API and clean architecture.
+- Smartphone LED Control using ESP32 — Flutter app + Arduino with Firebase Realtime Database.
+
+## Skills
+
+AI/ML: Python, Multi-Agent Systems, RAG, Vector Search, MCP, Function Calling, LangChain, OpenAI, Prompt Engineering, LLM Evaluation, Hugging Face, Flask, Scikit-learn, Ollama, Llama 3.2, Rasa, UiPath Studio
+
+Full Stack - Web: JavaScript, TypeScript, NodeJS, ExpressJS, ReactJS, Next.js, TailwindCSS, Socket.IO, Flask, Prisma, MySQL, PostgreSQL, MongoDB, Firestore, Docker, Redis, Grafana, Redux, FastAPI, Prometheus, Datadog, NGINX, Azure
+
+Mobile: Flutter, Dart, Kotlin, Java, Swift, Firebase, Gradle
+
+## Education
+
+- Bachelor of Engineering in Information Science and Engineering, Global Academy of Technology (2021-2025), CGPA 8.8
+- Minor in Artificial Intelligence, Indian Institute of Technology Ropar (2024-2025), CGPA 9

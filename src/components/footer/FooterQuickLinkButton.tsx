@@ -3,12 +3,10 @@ import { IoIosArrowDroprightCircle } from "react-icons/io";
 
 function FooterQuickLinkButton({
   text,
-  link,
   onClick,
 }: {
   text: string;
-  link: string;
-  onClick: Function;
+  onClick: () => void;
 }) {
   return (
     <div

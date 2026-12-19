@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import ProjectFieldSelectionButton from "./ProjectFieldSelectionButton";
 import ProjectSingleCard from "./ProjectSingleCard";
 import { ProjectInterface } from "@/interfaces/ProjectInterface";
+import { logAnalyticsEvent } from "@/lib/analytics";
 
 const allProjects = {
   all: [
@@ -491,17 +492,21 @@ function ProjectComponent() {
           return (
             <ProjectFieldSelectionButton
               key={data}
-              //   isSelected={projectFieldSelected == data.toLowerCase()}
               isSelected={projectFieldSelected}
               text={data}
-              setSelctedItem={setProjectFieldSelected}
+              setSelctedItem={(item) => {
+                setProjectFieldSelected(item);
+                logAnalyticsEvent("project_filter_select", { filter: item });
+              }}
             />
           );
         })}
       </div>
       {/* projects based on selection */}
       <div className="grid grid-cols-1 mt-8 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2  ">
-        {(allProjects as any)[projectFieldSelected].map(
+        {(
+          allProjects as unknown as Record<string, ProjectInterface[]>
+        )[projectFieldSelected].map(
           (project: ProjectInterface) => {
             return <ProjectSingleCard key={project.title} project={project} />;
           }
