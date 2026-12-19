@@ -4,9 +4,10 @@ import "./globals.css";
 import AnalyticsProvider from "@/components/AnalyticsProvider";
 
 const SITE_URL = "https://tarun-r-s-portfolio.vercel.app";
-const TITLE = "Tarun R S | Software Engineer - AI Agents & Full-Stack";
+const TITLE =
+  "Tarun R S | Software Engineer · 2 Yrs Exp | AI Agents & Full-Stack";
 const DESCRIPTION =
-  "Portfolio of Tarun R S, Software Engineer at Prodoc AI. Production AI agents, MCP tool servers, full-stack web and Flutter mobile apps.";
+  "Tarun R S — Software Engineer with 2 years of experience at Prodoc AI. I build production AI agents, MCP tool servers, full-stack web and Flutter mobile apps.";
 const PROFILE_IMAGE = "/images/landing-page/profile-image.jpg";
 const OG_IMAGE = "/og-image.png";
 
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Tarun R S — Software Engineer · AI Agents & Full-Stack",
+        alt: "Tarun R S — Software Engineer · 2 Years Exp · AI Agents & Full-Stack",
       },
     ],
   },
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: OG_IMAGE,
-        alt: "Tarun R S — Software Engineer · AI Agents & Full-Stack",
+        alt: "Tarun R S — Software Engineer · 2 Years Exp · AI Agents & Full-Stack",
       },
     ],
   },
