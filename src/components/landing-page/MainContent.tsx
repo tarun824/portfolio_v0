@@ -17,12 +17,13 @@ function MainContent({ onViewResume }: { onViewResume: () => void }) {
         className="absolute w-screen h-screen  overflow-auto justify-center opacity-70"
       />
       <div className=" flex flex-col relative z-10 items-center  justify-center h-full">
-        <img
+        <Image
           src="/images/landing-page/profile-image.jpg"
           alt="Tarun R S"
           width={176}
           height={176}
-          fetchPriority="high"
+          priority
+          sizes="(min-width: 640px) 176px, 64px"
           className="rounded-full w-16 h-16 sm:w-44 sm:h-44 mt-8 mb-2"
         />
         <h1 className="text-nowrap text-xl sm:text-2xl md:text-6xl font-bold font-poppins text-[#FFFFFF]">

@@ -14,10 +14,33 @@ export type AnalyticsEventParams = Record<
 
 let initialized = false;
 let analyticsEnabled = false;
+let clarityReady = false;
+const pendingClarityEvents: string[] = [];
 
 function shouldTrackHost(): boolean {
   const host = window.location.hostname;
   return host !== "localhost" && host !== "127.0.0.1" && host !== "::1";
+}
+
+function initClarity(): void {
+  try {
+    Clarity.init(CLARITY_PROJECT_ID);
+    Clarity.setTag("site", "tarun-r-s-portfolio");
+    clarityReady = true;
+  } catch (error) {
+    console.error("[analytics] Failed to initialize Microsoft Clarity", error);
+    return;
+  }
+
+  while (pendingClarityEvents.length > 0) {
+    const name = pendingClarityEvents.shift();
+    if (!name) continue;
+    try {
+      Clarity.event(name);
+    } catch (error) {
+      console.error(`[analytics] Failed to send Clarity event "${name}"`, error);
+    }
+  }
 }
 
 export function initAnalytics(): void {
@@ -33,11 +56,10 @@ export function initAnalytics(): void {
 
   analyticsEnabled = true;
 
-  try {
-    Clarity.init(CLARITY_PROJECT_ID);
-    Clarity.setTag("site", "tarun-r-s-portfolio");
-  } catch (error) {
-    console.error("[analytics] Failed to initialize Microsoft Clarity", error);
+  if (typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(() => initClarity(), { timeout: 3000 });
+  } else {
+    window.setTimeout(initClarity, 1500);
   }
 
   void getFirebaseAnalytics();
@@ -55,10 +77,17 @@ export function logAnalyticsEvent(
 
   if (!analyticsEnabled) return;
 
-  try {
-    Clarity.event(name);
-  } catch (error) {
-    console.error(`[analytics] Failed to send Clarity event "${name}"`, error);
+  if (clarityReady) {
+    try {
+      Clarity.event(name);
+    } catch (error) {
+      console.error(
+        `[analytics] Failed to send Clarity event "${name}"`,
+        error,
+      );
+    }
+  } else {
+    pendingClarityEvents.push(name);
   }
 
   const cleanParams: Record<string, string | number | boolean> = {};

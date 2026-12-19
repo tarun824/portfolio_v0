@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { IoLocationSharp } from "react-icons/io5";
 
 function ExperienceCompany({
@@ -12,14 +13,13 @@ function ExperienceCompany({
 }) {
   return (
     <div className="flex  w-max rounded-full p-1 bg-black">
-      <img
+      <Image
         src={companyProfileImgLocation}
-        // "/images/landing-page/havric-ai-profile.png"
         alt={`${companyName} logo`}
         width={55}
         height={55}
-        loading="lazy"
-        decoding="async"
+        sizes="55px"
+        unoptimized={companyProfileImgLocation.endsWith(".svg")}
         className="h-[55px] w-[55px] bg-white rounded-full "
       />
       <div className="flex flex-col mr-2 px-1.5 my-0.5 ">

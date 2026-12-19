@@ -1,10 +1,13 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { logAnalyticsEvent } from "@/lib/analytics";
 import DownloadResumeOnClick from "@/utils/DownloadResumeOnClick";
 
 export const RESUME_PDF_URL = "/documents/Tarun_R_S_Resume.pdf";
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])';
 
 function ResumeModal({
   open,
@@ -13,15 +16,73 @@ function ResumeModal({
   open: boolean;
   onClose: () => void;
 }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
   useEffect(() => {
     if (!open) return;
+
+    const dialog = dialogRef.current;
+    if (!dialog) {
+      console.warn("[ResumeModal] dialog element missing on open; skipping focus setup");
+      return;
+    }
+
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
+    const getFocusable = () =>
+      Array.from(
+        dialog.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+      ).filter((element) => element.offsetParent !== null);
+
+    dialog.focus();
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        onClose();
+        event.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const focusable = getFocusable();
+      if (focusable.length === 0) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey) {
+        if (
+          active === first ||
+          active === dialog ||
+          !dialog.contains(active)
+        ) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (
+        active === last ||
+        active === dialog ||
+        !dialog.contains(active)
+      ) {
+        event.preventDefault();
+        first.focus();
       }
     };
 
@@ -30,27 +91,37 @@ function ResumeModal({
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      if (previousFocusRef.current?.isConnected) {
+        previousFocusRef.current.focus();
+      }
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
 
   return (
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-6"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Tarun R S Resume"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
         }
       }}
     >
-      <div className="flex h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#4FC3F7]/40 bg-[#1a1a1a] shadow-2xl">
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="resume-modal-title"
+        tabIndex={-1}
+        className="flex h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#4FC3F7]/40 bg-[#1a1a1a] shadow-2xl outline-none"
+      >
         <div className="flex items-center justify-between gap-3 border-b border-[#2B2B2B] px-4 py-3 sm:px-5">
           <div className="min-w-0">
-            <p className="truncate font-poppins text-base font-semibold text-white sm:text-lg">
+            <p
+              id="resume-modal-title"
+              className="truncate font-poppins text-base font-semibold text-white sm:text-lg"
+            >
               Tarun R S — Resume
             </p>
             <p className="text-xs text-[#A9A9A9]">PDF preview</p>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Poppins, Roboto } from "next/font/google";
 import "./globals.css";
 import AnalyticsProvider from "@/components/AnalyticsProvider";
+import { FAQ_ITEMS } from "@/lib/faq";
 
 const SITE_URL = "https://tarun-r-s-portfolio.vercel.app";
 const TITLE =
@@ -151,12 +152,14 @@ const jsonLd = {
           "@type": "ListItem",
           position: 1,
           item: {
-            "@type": "CreativeWork",
+            "@type": "SoftwareSourceCode",
             name: "School Information Multi-Agent System",
             description:
               "Multi-agent system with a central router agent using LangChain and GPT-4o-mini, specialized student agent, and custom Python tools for structured school data retrieval.",
             keywords: "Python, LangChain, OpenAI, Agents",
+            programmingLanguage: "Python",
             url: "https://github.com/tarun824/School-Agents",
+            codeRepository: "https://github.com/tarun824/School-Agents",
             creator: { "@id": `${SITE_URL}/#person` },
           },
         },
@@ -164,11 +167,12 @@ const jsonLd = {
           "@type": "ListItem",
           position: 2,
           item: {
-            "@type": "CreativeWork",
+            "@type": "SoftwareSourceCode",
             name: "Escrow System",
             description:
               "Secure Node.js and TypeScript backend with JWT auth, Redis caching, MongoDB, BullMQ-powered wallet and escrow workflows, Zod validation, and Prometheus/Grafana monitoring.",
             keywords: "Node.js, TypeScript, MongoDB, Redis, Grafana",
+            programmingLanguage: "TypeScript",
             creator: { "@id": `${SITE_URL}/#person` },
           },
         },
@@ -176,11 +180,12 @@ const jsonLd = {
           "@type": "ListItem",
           position: 3,
           item: {
-            "@type": "CreativeWork",
+            "@type": "SoftwareSourceCode",
             name: "Intelligent Context-Aware Chatbot",
             description:
               "AI chatbot powered by Ollama and Llama 3.2 with local retrieval-augmented generation and context-aware responses.",
             keywords: "Python, Flask, React, Ollama, Llama 3.2, RAG",
+            programmingLanguage: "Python",
             creator: { "@id": `${SITE_URL}/#person` },
           },
         },
@@ -188,16 +193,31 @@ const jsonLd = {
           "@type": "ListItem",
           position: 4,
           item: {
-            "@type": "CreativeWork",
+            "@type": "SoftwareSourceCode",
             name: "Shopin App",
             description:
               "Flutter shopping app with clean architecture, localization, secure storage, group carts, orders, coupons, and coins.",
             keywords: "Flutter, Dart, Firestore, Mobile",
+            programmingLanguage: "Dart",
             url: "https://github.com/tarun824/Shopin_buyer_app",
+            codeRepository: "https://github.com/tarun824/Shopin_buyer_app",
             creator: { "@id": `${SITE_URL}/#person` },
           },
         },
       ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/#faq`,
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      mainEntity: FAQ_ITEMS.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
     },
   ],
 };

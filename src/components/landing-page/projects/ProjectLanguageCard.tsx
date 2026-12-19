@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 
 function ProjectLanguageCard({
   language,
@@ -10,14 +11,13 @@ function ProjectLanguageCard({
   return (
     <div className="flex items-center w-max rounded-full p-1 pr-2 bg-white">
       {languageLink != "" ? (
-        <img
+        <Image
           src={languageLink}
-          // "/images/landing-page/havric-ai-profile.png"
           alt={`${language} logo`}
           width={30}
           height={30}
-          loading="lazy"
-          decoding="async"
+          sizes="30px"
+          unoptimized={languageLink.endsWith(".svg")}
           className="h-[30px] w-[30px]  rounded-full"
         />
       ) : (

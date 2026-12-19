@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import ExperienceCompany from "./ExperienceCompany";
 import { HiMiniCalendarDays } from "react-icons/hi2";
 import { ExperienceInterface } from "@/interfaces/ExperienceInterface";
@@ -36,13 +37,12 @@ function ExperienceCard({
       </div>
       {/* Role */}
       <div className="flex items-center my-2">
-        <img
+        <Image
           src="/images/landing-page/profile-image.jpg"
           alt="Tarun R S"
           width={40}
           height={40}
-          loading="lazy"
-          decoding="async"
+          sizes="40px"
           className="rounded-full w-10 h-10 "
         />
         <p className="font-semibold font-inter-sans text-[20px] pl-2">

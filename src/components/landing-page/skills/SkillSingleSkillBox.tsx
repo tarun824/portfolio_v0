@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 
 function SkillSingleSkillBox({
   programmingLanguage,
@@ -18,14 +19,13 @@ function SkillSingleSkillBox({
       // }}
       className="flex flex-col h-28 w-28 justify-center items-center bg-[rgba(0,0,22,0.9)] rounded-xl "
     >
-      <img
+      <Image
         src={linkForLanguageLogo}
-        // "https://img.icons8.com/?size=100&id=7AFcZ2zirX6Y&format=png&color=000000"
         alt={`${programmingLanguage} logo`}
         width={56}
         height={56}
-        loading="lazy"
-        decoding="async"
+        sizes="56px"
+        unoptimized={linkForLanguageLogo.endsWith(".svg")}
         className=" w-14 h-14 "
       />{" "}
       <p className="font-semibold font-inter-sans mt-2">

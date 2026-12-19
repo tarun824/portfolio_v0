@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import ExperienceBulletPoint from "../experience/ExperienceBulletPoint";
 import { ProjectInterface } from "@/interfaces/ProjectInterface";
 import ProjectLanguageCard from "./ProjectLanguageCard";
@@ -16,14 +17,12 @@ function ProjectSingleCard(project: { project: ProjectInterface }) {
       </div> */}
 
       <div className="flex items-center">
-        <img
+        <Image
           src="/images/skills/github-mark.png"
-          // "/images/landing-page/havric-ai-profile.png"
           alt="GitHub"
           width={55}
           height={55}
-          loading="lazy"
-          decoding="async"
+          sizes="55px"
           className="h-[55px] w-[55px] bg-white rounded-full"
         />
         <p className="font-bold font-inter-sans text-xl ml-2">
